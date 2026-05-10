@@ -68,7 +68,7 @@ export function Layout({ children, user, isAdmin, currentView, onViewChange }: L
                 </button>
               ))}
               <div className="h-6 w-px bg-stone-800 mx-2" />
-              {user ? (
+              {/* {user ? (
                 <button
                   onClick={() => logout()}
                   className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-stone-400 hover:text-red-500 transition-colors"
@@ -77,13 +77,13 @@ export function Layout({ children, user, isAdmin, currentView, onViewChange }: L
                   Logout
                 </button>
               ) : (
-                <button
-                  onClick={() => onViewChange('auth')}
-                  className="bg-orange-500 text-stone-950 px-4 py-2 text-xs font-black uppercase tracking-widest hover:bg-white transition-colors"
-                >
-                  Admin Login
-                </button>
-              )}
+                // <button
+                //   onClick={() => onViewChange('auth')}
+                //   className="bg-orange-500 text-stone-950 px-4 py-2 text-xs font-black uppercase tracking-widest hover:bg-white transition-colors"
+                // >
+                //   Admin Login
+                // </button>
+              )} */}
             </nav>
 
             {/* Mobile Menu Button */}
@@ -129,7 +129,20 @@ export function Layout({ children, user, isAdmin, currentView, onViewChange }: L
                     {item.label}
                   </button>
                 ))}
-                <div className="pt-8 border-t border-stone-800">
+                {<div className="pt-8 border-t border-stone-800">
+                  {user && (
+                     <button
+                           onClick={() => {
+                             logout();
+                            setIsMenuOpen(false);
+                   }}
+                   className="flex items-center gap-4 text-2xl font-black uppercase tracking-tighter text-red-500 w-full text-left"
+                 >
+                    <LogOut className="h-6 w-6" />
+                  Logout
+                 </button>
+  )}
+                </div>/* <div className="pt-8 border-t border-stone-800">
                   {user ? (
                     <button
                       onClick={() => {
@@ -153,7 +166,7 @@ export function Layout({ children, user, isAdmin, currentView, onViewChange }: L
                       Admin Login
                     </button>
                   )}
-                </div>
+                </div> */}
               </div>
             </motion.div>
           )}
