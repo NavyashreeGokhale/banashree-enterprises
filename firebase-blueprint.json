@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "Represents an item in the fabrication inventory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the material or item." },
+        "category": { "type": "string", "enum": ["Aluminium", "Steel", "Stainless Steel", "Other"], "description": "Material category." },
+        "quantity": { "type": "number", "description": "Current stock quantity." },
+        "unit": { "type": "string", "description": "Unit of measurement (e.g., kg, meters, pieces)." },
+        "pricePerUnit": { "type": "number", "description": "Price per unit of the item." }
+      },
+      "required": ["name", "category", "quantity", "unit", "pricePerUnit"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Represents a fabrication order.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "description": "Name of the client." },
+        "clientId": { "type": "string", "description": "Reference to the client document." },
+        "items": { "type": "array", "description": "List of items in the order." },
+        "totalAmount": { "type": "number", "description": "Total cost of the order." },
+        "status": { "type": "string", "enum": ["Pending", "In Progress", "Completed", "Cancelled"], "description": "Current status of the order." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the order was created." }
+      },
+      "required": ["clientName", "items", "totalAmount", "status", "createdAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Represents a client of the enterprise.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the client." },
+        "email": { "type": "string", "format": "email", "description": "Email address." },
+        "phone": { "type": "string", "description": "Phone number." },
+        "address": { "type": "string", "description": "Physical address." }
+      },
+      "required": ["name"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Represents a completed or ongoing fabrication project for the gallery.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Project title." },
+        "description": { "type": "string", "description": "Detailed description of the work." },
+        "category": { "type": "string", "description": "Category (e.g., Aluminium Windows, Steel Gate)." },
+        "images": { "type": "array", "description": "Array of image URLs." },
+        "completionDate": { "type": "string", "format": "date-time", "description": "When the project was completed." }
+      },
+      "required": ["title", "description", "category"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Client testimonial or review.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "description": "Name of the reviewer." },
+        "rating": { "type": "number", "description": "Rating out of 5." },
+        "comment": { "type": "string", "description": "The review text." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the review was posted." }
+      },
+      "required": ["clientName", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inventory": { "schema": "InventoryItem", "description": "Collection of inventory items." },
+    "/orders": { "schema": "Order", "description": "Collection of orders." },
+    "/clients": { "schema": "Client", "description": "Collection of clients." },
+    "/projects": { "schema": "Project", "description": "Collection of projects for the gallery." },
+    "/reviews": { "schema": "Review", "description": "Collection of client reviews." }
+  }
+}

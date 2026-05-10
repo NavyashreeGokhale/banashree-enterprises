@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: inventory
+    // Fields: name (string), category (string), quantity (number), unit (string), pricePerUnit (number)
+    //
+    // Collection: orders
+    // Fields: clientName (string), clientId (string), items (list), totalAmount (number), status (string), createdAt (timestamp)
+    //
+    // Collection: clients
+    // Fields: name (string), email (string), phone (string), address (string)
+    //
+    // Collection: projects
+    // Fields: title (string), description (string), category (string), images (list), completionDate (timestamp)
+    //
+    // Collection: reviews
+    // Fields: clientName (string), rating (number), comment (string), createdAt (timestamp)
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "navyashreegokhale@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidInventory(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.category in ["Aluminium", "Steel", "Stainless Steel", "Other"] &&
+             data.quantity is number && data.quantity >= 0 &&
+             data.unit is string && data.unit.size() > 0 &&
+             data.pricePerUnit is number && data.pricePerUnit >= 0;
+    }
+
+    function isValidOrder(data) {
+      return data.clientName is string && data.clientName.size() > 0 &&
+             data.items is list && data.items.size() > 0 &&
+             data.totalAmount is number && data.totalAmount >= 0 &&
+             data.status in ["Pending", "In Progress", "Completed", "Cancelled"];
+    }
+
+    function isValidProject(data) {
+      return data.title is string && data.title.size() > 0 &&
+             data.description is string && data.description.size() > 0 &&
+             data.category is string &&
+             data.images is list;
+    }
+
+    function isValidReview(data) {
+      return data.clientName is string && data.clientName.size() > 0 &&
+             data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+             data.comment is string && data.comment.size() > 0;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    // Public can read projects and reviews
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidProject(request.resource.data);
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && isValidReview(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin only access for inventory, orders, and clients
+    match /inventory/{itemId} {
+      allow read, write: if isAdmin() && (request.method == 'get' || request.method == 'list' || isValidInventory(request.resource.data));
+    }
+
+    match /orders/{orderId} {
+      allow read, write: if isAdmin() && (request.method == 'get' || request.method == 'list' || isValidOrder(request.resource.data));
+    }
+
+    match /clients/{clientId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
