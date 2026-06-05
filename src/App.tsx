@@ -48,10 +48,19 @@ export default function App() {
 
   const isAdmin = user?.email?.toLowerCase() === 'navyashreegokhale@gmail.com';
 
+  const handleViewChange = (view) => {
+    setCurrentView(view);
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
   const renderView = () => {
     switch (currentView) {
       case 'home':
-        return <Home onViewChange={setCurrentView} />;
+        return <Home onViewChange={handleViewChange} />;
       case 'about':
         return <About />;
       case 'services':
@@ -59,19 +68,19 @@ export default function App() {
       case 'contact':
         return <Contact />;
       case 'dashboard':
-        return isAdmin ? <Dashboard /> : <Home onViewChange={setCurrentView} />;
+        return isAdmin ? <Dashboard /> : <Home onViewChange={handleViewChange} />;
       case 'inventory':
-        return isAdmin ? <Inventory /> : <Home onViewChange={setCurrentView} />;
+        return isAdmin ? <Inventory /> : <Home onViewChange={handleViewChange} />;
       case 'orders':
-        return isAdmin ? <Orders /> : <Home onViewChange={setCurrentView} />;
+        return isAdmin ? <Orders /> : <Home onViewChange={handleViewChange} />;
       case 'gallery':
         return <Gallery />;
       case 'reviews':
         return <Reviews />;
       case 'auth':
-        return <Auth onAuthSuccess={() => setCurrentView(isAdmin ? 'dashboard' : 'home')} />;
+        return <Auth onAuthSuccess={() => handleViewChange(isAdmin ? 'dashboard' : 'home')} />;
       default:
-        return <Home onViewChange={setCurrentView} />;
+        return <Home onViewChange={handleViewChange} />;
     }
   };
 
@@ -81,7 +90,7 @@ export default function App() {
         user={user} 
         isAdmin={isAdmin} 
         currentView={currentView} 
-        onViewChange={setCurrentView}
+        onViewChange={handleViewChange}
       >
         {renderView()}
       </Layout>

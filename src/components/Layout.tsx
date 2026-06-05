@@ -202,7 +202,7 @@ export function Layout({ children, user, isAdmin, currentView, onViewChange }: L
               </p>
               <div className="flex gap-4">
                 {/* Social Placeholders */}
-                <div className="w-8 h-8 bg-stone-900 flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer">
+                {/*<div className="w-8 h-8 bg-stone-900 flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer">
                   <span className="text-[10px] font-black">FB</span>
                 </div>
                 <div className="w-8 h-8 bg-stone-900 flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer">
@@ -210,7 +210,7 @@ export function Layout({ children, user, isAdmin, currentView, onViewChange }: L
                 </div>
                 <div className="w-8 h-8 bg-stone-900 flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer">
                   <span className="text-[10px] font-black">TW</span>
-                </div>
+                </div>*/}
               </div>
             </div>
             
@@ -241,7 +241,7 @@ export function Layout({ children, user, isAdmin, currentView, onViewChange }: L
                 </li>
                 <li className="flex items-center gap-3">
                   <Globe className="h-5 w-5 text-orange-500 shrink-0" />
-                  <span>www.ebanashreesite.com</span>
+                  <span>ebanashree.in</span>
                 </li>
               </ul>
             </div>

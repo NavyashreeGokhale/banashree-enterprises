@@ -53,7 +53,7 @@ export function Home({ onViewChange }: HomeProps) {
               <Button 
                 onClick={() => onViewChange('contact')}
                 variant="outline"
-                className="border-stone-50 text-stone-50 hover:bg-stone-50 hover:text-stone-950 px-8 py-6 text-lg font-bold rounded-none"
+                className="border-stone-50 text-stone-950 hover:bg-stone-50 hover:text-stone-950 px-8 py-6 text-lg font-bold rounded-none"
               >
                 Get a Quote
               </Button>
@@ -70,7 +70,6 @@ export function Home({ onViewChange }: HomeProps) {
             <img 
               src="/gallery/Fabrication&Interior.webp" 
               alt="About Banashree" 
-              className="w-full h-[500px] object-cover shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1513828583688-c52646db42da?q=80&w=2070&auto=format&fit=crop";
               }}
